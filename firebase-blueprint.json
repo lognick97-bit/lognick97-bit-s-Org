@@ -1,0 +1,1043 @@
+{
+  "entities": {
+    "MarketplaceProduct": {
+      "title": "MarketplaceProduct",
+      "description": "Produto cadastrado por uma loja no marketplace Ficha Nerd 42 (sem PII).",
+      "type": "object",
+      "properties": {
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID do vendedor/loja que cadastrou o produto."
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nome público da loja vendedora."
+        },
+        "storeBadge": {
+          "type": "string",
+          "enum": ["destaque", "patrocinado", "oficial", "equipe"],
+          "description": "Selo público da loja."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Título do produto."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Código SKU único do produto."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Figures", "Mangás & HQs", "Streetwear", "Games & Retro", "RPG de Mesa", "Humor"],
+          "description": "Categoria do produto."
+        },
+        "price": {
+          "type": "number",
+          "description": "Preço atual em reais (BRL)."
+        },
+        "oldPrice": {
+          "type": "number",
+          "description": "Preço anterior opcional."
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Quantidade disponível em estoque."
+        },
+        "freeShippingEligible": {
+          "type": "boolean",
+          "description": "Elegibilidade para frete grátis."
+        },
+        "shippingOrigin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Cidade/UF de origem do envio."
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "URL ou caminho de imagem do produto."
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Etiqueta promocional curta."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp do servidor na criação."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp do servidor na última atualização."
+        }
+      },
+      "required": [
+        "sellerId",
+        "storeName",
+        "storeBadge",
+        "title",
+        "sku",
+        "category",
+        "price",
+        "stock",
+        "freeShippingEligible",
+        "shippingOrigin",
+        "image",
+        "tag",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Pedido do marketplace com estado de pagamento, modalidade de frete e rastreio.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "primaryProductId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "couponCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Pix", "Cartão de Crédito", "Boleto"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["aguardando_pagamento", "pago", "estornado"]
+        },
+        "shippingCarrier": {
+          "type": "string",
+          "enum": ["Frete Grátis FN42", "Correios PAC", "Expresso SEDEX"]
+        },
+        "shippingStatus": {
+          "type": "string",
+          "enum": ["aguardando_pagamento", "pago", "em_separacao", "em_transito", "entregue", "cancelado", "reembolsado"]
+        },
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "buyerId",
+        "buyerName",
+        "sellerId",
+        "storeName",
+        "itemCount",
+        "itemsSummary",
+        "primaryProductId",
+        "subtotal",
+        "discountAmount",
+        "shippingFee",
+        "totalAmount",
+        "couponCode",
+        "paymentMethod",
+        "paymentStatus",
+        "shippingCarrier",
+        "shippingStatus",
+        "trackingCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Registro imutável de transação financeira e transição de entrega/frete vinculada a um pedido.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "criacao_pedido",
+            "pagamento_confirmado",
+            "separacao_estoque",
+            "despacho_frete",
+            "entrega_concluida",
+            "pedido_cancelado",
+            "reembolso_solicitado"
+          ]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Pix", "Cartão de Crédito", "Boleto"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["aguardando_pagamento", "pago", "estornado"]
+        },
+        "shippingStatus": {
+          "type": "string",
+          "enum": ["aguardando_pagamento", "pago", "em_separacao", "em_transito", "entregue", "cancelado", "reembolsado"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderCode",
+        "buyerId",
+        "sellerId",
+        "storeName",
+        "eventType",
+        "paymentMethod",
+        "paymentStatus",
+        "shippingStatus",
+        "amount",
+        "shippingFee",
+        "trackingCode",
+        "note",
+        "createdAt"
+      ]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Dados privados da conta autenticada (separados do perfil público).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "marketingOptIn": {
+          "type": "boolean"
+        },
+        "termsAcceptedVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "privacyAckVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["ativo", "exclusao_solicitada"]
+        },
+        "deletionRequestedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "email",
+        "displayName",
+        "username",
+        "marketingOptIn",
+        "termsAcceptedVersion",
+        "privacyAckVersion",
+        "accountStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LegalAcceptance": {
+      "title": "LegalAcceptance",
+      "description": "Registro auditável de aceite dos Termos, ciência de Privacidade e preferências opcionais.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "documentId": {
+          "type": "string",
+          "enum": [
+            "termos_uso",
+            "politica_privacidade",
+            "politica_cookies",
+            "politica_compras",
+            "regras_comunidade"
+          ]
+        },
+        "documentTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "action": {
+          "type": "string",
+          "enum": ["aceitou", "confirmou_ciencia", "recusou", "retirou_consentimento"]
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["cadastro", "login", "atualizacao_versao", "configuracoes"]
+        },
+        "requiresNewConsent": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "documentId",
+        "documentTitle",
+        "version",
+        "action",
+        "origin",
+        "createdAt"
+      ]
+    },
+    "PrivacyRequest": {
+      "title": "PrivacyRequest",
+      "description": "Solicitações LGPD do titular com protocolo e notas de retenção legal.",
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestType": {
+          "type": "string",
+          "enum": ["acesso", "correcao", "exclusao", "oposicao_marketing", "informacao_tratamento"]
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["recebida", "em_analise", "concluida", "retencao_legal_aplicada"]
+        },
+        "retentionNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "protocol",
+        "userId",
+        "requestType",
+        "details",
+        "status",
+        "retentionNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Denúncias comunitárias e de proteção de crianças e adolescentes.",
+      "type": "object",
+      "properties": {
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["post_feed", "post_grupo", "perfil", "produto_loja"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetAuthorUsername": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "conteudo_improprio",
+            "protecao_menor",
+            "fraude_golpe",
+            "propriedade_intelectual",
+            "assedio_spam"
+          ]
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["recebida", "em_analise", "resolvida"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reporterId",
+        "targetType",
+        "targetId",
+        "targetAuthorUsername",
+        "reason",
+        "details",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Avaliação e comentário de produto ou Box Ficha Nerd 42 (sem PII).",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorUsername": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "variantLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "verifiedPurchase": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "authorId",
+        "authorName",
+        "authorUsername",
+        "rating",
+        "comment",
+        "verifiedPurchase",
+        "createdAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Perfil público da rede social, BoxNerd e economia gamer (sem PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "badge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "xpNext": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "accountType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 320 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["Público", "Amigos"] },
+        "boxNerdSlots": { "type": "array" },
+        "unlockedCouponIds": { "type": "array" },
+        "followedUsernames": { "type": "array" },
+        "followedYoutuberIds": { "type": "array" },
+        "joinedGroupIds": { "type": "array" },
+        "claimedBoxMilestones": { "type": "array" },
+        "followersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "username", "displayName", "initials", "badge",
+        "level", "xp", "xpNext", "coins", "title", "location", "accountType",
+        "bio", "coverImage", "visibility", "boxNerdSlots", "unlockedCouponIds",
+        "followedUsernames", "followedYoutuberIds", "joinedGroupIds",
+        "claimedBoxMilestones", "followersCount", "createdAt", "updatedAt"
+      ]
+    },
+    "FeedPostDoc": {
+      "title": "FeedPostDoc",
+      "description": "Publicação social ou achado de brechó/marketplace no Feed compartilhado.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "authorBadge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "itemTitle": { "type": "string", "maxLength": 140 },
+        "itemPrice": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "storeName": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Figures", "Mangás & HQs", "Streetwear", "Games & Retro", "RPG de Mesa", "Humor"] },
+        "image": { "type": "string", "maxLength": 500 },
+        "hashtags": { "type": "array" },
+        "pinnedProductId": { "type": "string", "maxLength": 128 },
+        "pinnedExternalUrl": { "type": "string", "maxLength": 500 },
+        "pinnedProductLabel": { "type": "string", "maxLength": 120 },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorUsername", "authorDisplayName", "authorInitials",
+        "authorBadge", "content", "category", "likesCount", "commentsCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "FeedCommentDoc": {
+      "title": "FeedCommentDoc",
+      "description": "Comentário em publicação do Feed compartilhado.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "authorBadge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "postId", "authorId", "authorUsername", "authorDisplayName",
+        "authorInitials", "authorBadge", "text", "createdAt"
+      ]
+    },
+    "DirectMessageDoc": {
+      "title": "DirectMessageDoc",
+      "description": "Mensagem direta privada entre duas contas autenticadas.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "senderDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "recipientDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderId", "senderUsername", "senderDisplayName",
+        "recipientId", "recipientUsername", "recipientDisplayName",
+        "text", "read", "createdAt"
+      ]
+    },
+    "FandomGroupDoc": {
+      "title": "FandomGroupDoc",
+      "description": "Grupo comunitário de fandom compartilhado na rede.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 320 },
+        "category": { "type": "string", "enum": ["Figures", "Mangás & HQs", "Streetwear", "Games & Retro", "RPG de Mesa", "Humor", "Geral"] },
+        "iconImage": { "type": "string", "maxLength": 500 },
+        "membersCount": { "type": "integer" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "badge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "description", "category", "membersCount",
+        "ownerId", "ownerUsername", "badge", "createdAt", "updatedAt"
+      ]
+    },
+    "FandomGroupPostDoc": {
+      "title": "FandomGroupPostDoc",
+      "description": "Post ou enquete dentro de um grupo de fandom.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "authorBadge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "postType": { "type": "string", "enum": ["texto", "foto", "video", "enquete"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "videoTitle": { "type": "string", "maxLength": 120 },
+        "pollQuestion": { "type": "string", "maxLength": 200 },
+        "pollOptionLabels": { "type": "array" },
+        "pollOptionVotes": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "groupId", "authorId", "authorUsername", "authorDisplayName",
+        "authorInitials", "authorBadge", "postType", "content",
+        "likesCount", "createdAt", "updatedAt"
+      ]
+    },
+    "FandomGroupCommentDoc": {
+      "title": "FandomGroupCommentDoc",
+      "description": "Comentário em post de grupo de fandom.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "authorBadge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "postId", "groupId", "authorId", "authorUsername", "authorDisplayName",
+        "authorInitials", "authorBadge", "text", "createdAt"
+      ]
+    },
+    "LiveStreamDoc": {
+      "title": "LiveStreamDoc",
+      "description": "Live ou Reel de vendedor publicado na nuvem.",
+      "type": "object",
+      "properties": {
+        "formatType": { "type": "string", "enum": ["live", "reel"] },
+        "durationLabel": { "type": "string", "maxLength": 16 },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "hostDisplayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hostInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "hostBadge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "viewersCount": { "type": "integer" },
+        "couponCode": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "coverImage": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "productIds": { "type": "array" },
+        "featuredTitle": { "type": "string", "maxLength": 120 },
+        "featuredPrice": { "type": "number" },
+        "featuredCategory": { "type": "string", "enum": ["Figures", "Mangás & HQs", "Streetwear", "Games & Retro", "RPG de Mesa", "Humor"] },
+        "featuredImage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "formatType", "hostId", "hostUsername", "hostDisplayName",
+        "hostInitials", "hostBadge", "title", "viewersCount",
+        "couponCode", "coverImage", "productIds", "createdAt", "updatedAt"
+      ]
+    },
+    "LiveChatMessageDoc": {
+      "title": "LiveChatMessageDoc",
+      "description": "Mensagem de chat ao vivo vinculada a uma Live ou Reel.",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["streamId", "authorId", "authorUsername", "text", "createdAt"]
+    },
+    "UserCollectionDoc": {
+      "title": "UserCollectionDoc",
+      "description": "Pasta ou coleção de interesses/desejos vinculada à conta do usuário.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "enum": ["Figures", "Mangás & HQs", "Streetwear", "Games & Retro", "RPG de Mesa", "Humor", "Geral"] },
+        "accentColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "isPublic": { "type": "boolean" },
+        "fandomGroupId": { "type": "string", "maxLength": 128 },
+        "fandomName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "category", "accentColor", "isPublic", "createdAt", "updatedAt"]
+    },
+    "UserWishlistDoc": {
+      "title": "UserWishlistDoc",
+      "description": "Item salvo na wishlist pessoal do usuário.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourcePostId": { "type": "string", "maxLength": 128 },
+        "sourceStoreId": { "type": "string", "maxLength": 128 },
+        "collectionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "authorOrStore": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Figures", "Mangás & HQs", "Streetwear", "Games & Retro", "RPG de Mesa", "Humor"] },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "priority": { "type": "string", "enum": ["alta", "media", "adquirido"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "image": { "type": "string", "maxLength": 500 },
+        "fandomGroupId": { "type": "string", "maxLength": 128 },
+        "fandomGroupName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "collectionId", "title", "authorOrStore",
+        "category", "price", "priority", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "BoxStoreConfig": {
+      "title": "BoxStoreConfig",
+      "description": "Configuração oficial dos planos BOX_FN42 e BIG_BOX_FN42 publicada na loja.",
+      "type": "object",
+      "properties": {
+        "leveTitle": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "leveTagline": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "levePrice": { "type": "number" },
+        "leveWeightLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "leveImage": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "pesadaTitle": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pesadaTagline": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "pesadaPrice": { "type": "number" },
+        "pesadaWeightLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pesadaImage": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "leveTitle", "leveTagline", "levePrice", "leveWeightLabel", "leveImage",
+        "pesadaTitle", "pesadaTagline", "pesadaPrice", "pesadaWeightLabel", "pesadaImage",
+        "updatedBy", "updatedAt"
+      ]
+    },
+    "SellerStore": {
+      "title": "SellerStore",
+      "description": "Identidade fixa e única da loja de cada vendedor verificado.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "storeBadge": { "type": "string", "enum": ["destaque", "patrocinado", "oficial", "equipe"] },
+        "locked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "storeName", "storeBadge", "locked", "createdAt", "updatedAt"]
+    },
+    "StoreCoupon": {
+      "title": "StoreCoupon",
+      "description": "Cupons promocionais gerenciados exclusivamente pelo dono da plataforma.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "badgeText": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "accentColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "kind": { "type": "string", "enum": ["percent", "shipping", "box2x1"] },
+        "discountPercent": { "type": "number" },
+        "xpCost": { "type": "integer" },
+        "coinsCost": { "type": "integer" },
+        "requiredLevel": { "type": "integer" },
+        "requiredXp": { "type": "integer" },
+        "isHolidayDecember": { "type": "boolean" },
+        "sponsoredBy": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "code", "title", "subtitle", "badgeText", "accentColor", "kind",
+        "xpCost", "coinsCost", "active", "updatedBy", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/marketplace_products/{productId}": {
+      "schema": { "$ref": "#/entities/MarketplaceProduct" },
+      "description": "Catálogo de produtos cadastrados pelas lojas do marketplace."
+    },
+    "/marketplace_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Pedidos de compra com status de pagamento, modalidade de frete e código de rastreio."
+    },
+    "/payment_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Histórico auditável de transações de pagamento e transições de status logístico."
+    },
+    "/user_accounts/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Conta privada do titular autenticado (PII isolada por UID)."
+    },
+    "/legal_acceptances/{acceptanceId}": {
+      "schema": { "$ref": "#/entities/LegalAcceptance" },
+      "description": "Histórico imutável de aceites contratuais, ciência de privacidade e consentimentos."
+    },
+    "/privacy_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PrivacyRequest" },
+      "description": "Solicitações LGPD com protocolo, status e notas de retenção."
+    },
+    "/moderation_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Fila de denúncias de conteúdo, fraude, propriedade intelectual e proteção infantojuvenil."
+    },
+    "/product_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Comentários e avaliações de produtos da loja e Box FN42 Oficial (PII-free)."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Perfis públicos de colecionadores/vendedores, BoxNerd (16 espaços) e progressão gamer."
+    },
+    "/feed_posts/{postId}": {
+      "schema": { "$ref": "#/entities/FeedPostDoc" },
+      "description": "Feed social e anúncios de achados/brechó compartilhados entre usuários."
+    },
+    "/feed_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/FeedCommentDoc" },
+      "description": "Comentários vinculados a publicações do Feed."
+    },
+    "/direct_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessageDoc" },
+      "description": "Mensagens diretas privadas entre contas autenticadas."
+    },
+    "/fandom_groups/{groupId}": {
+      "schema": { "$ref": "#/entities/FandomGroupDoc" },
+      "description": "Grupos de fandom compartilhados na comunidade."
+    },
+    "/fandom_group_posts/{postId}": {
+      "schema": { "$ref": "#/entities/FandomGroupPostDoc" },
+      "description": "Publicações e enquetes nos grupos de fandom."
+    },
+    "/fandom_group_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/FandomGroupCommentDoc" },
+      "description": "Comentários em publicações dos grupos de fandom."
+    },
+    "/live_streams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStreamDoc" },
+      "description": "Lives e Reels publicados pelos vendedores e criadores."
+    },
+    "/live_chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/LiveChatMessageDoc" },
+      "description": "Chat interativo em tempo real nas Lives & Reels."
+    },
+    "/user_collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/UserCollectionDoc" },
+      "description": "Coleções e pastas pessoais sincronizadas com a conta do usuário."
+    },
+    "/user_wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/UserWishlistDoc" },
+      "description": "Wishlist pessoal sincronizada com a conta do usuário."
+    },
+    "/store_config/{configId}": {
+      "schema": { "$ref": "#/entities/BoxStoreConfig" },
+      "description": "Configuração oficial BOX_FN42 e BIG_BOX_FN42 (leitura pública, escrita admin)."
+    },
+    "/seller_stores/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerStore" },
+      "description": "Loja fixa única criada por cada vendedor verificado (imutável após criação)."
+    },
+    "/store_coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/StoreCoupon" },
+      "description": "Cupons de desconto da plataforma (leitura pública, criação e edição exclusivas do dono)."
+    }
+  }
+}

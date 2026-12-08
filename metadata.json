@@ -1,0 +1,6 @@
+{
+  "name": "Coleções — Ficha Nerd 42",
+  "description": "Sistema de wishlist para curtidas e coleções da rede social Ficha Nerd 42.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
